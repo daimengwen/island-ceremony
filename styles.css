@@ -1399,3 +1399,19 @@ h1, h2, h3, p { margin-top: 0; }
     0 1px 0 var(--forest-deep),
     0 2px 6px rgba(46, 125, 50, 0.3);
 }
+
+/* ========== iOS 保存提示条 ========== */
+.cert-save-hint {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(45, 140, 255, 0.08);
+  border: 1px dashed rgba(45, 140, 255, 0.35);
+  font-size: 12px;
+  color: var(--text-light);
+  line-height: 1.6;
+  text-align: center;
+}
+.cert-save-hint strong { color: #2d8cff; }
+.cert-preview { cursor: pointer; }
+.cert-preview img { -webkit-touch-callout: default; }

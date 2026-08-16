@@ -487,8 +487,9 @@ function handleGenerateCert() {
   currentCert = matches[0];
   certName = currentCert.name;
 
-  /* 显示PNG预览图 */
-  $("#certPreview").innerHTML = `<img src="${currentCert.png}" alt="${certName}的结营奖状" />`;
+  /* 显示PNG预览图（点击可看大图，方便长按保存） */
+  $("#certPreview").innerHTML = `<img src="${currentCert.png}" alt="${certName}的结营奖状" title="点击查看大图" />`;
+  $("#certPreview").onclick = () => window.open(currentCert.png, "_blank");
   $("#certPreviewWrap").style.display = "block";
 
   /* 搭档提示 */
@@ -509,20 +510,55 @@ function handleGenerateCert() {
   }, 200);
 }
 
-function downloadPNG() {
+async function downloadPNG() {
   if (!currentCert) return;
-  const a = document.createElement("a");
-  a.href = currentCert.png;
-  a.download = `${certName}-冒险岛结营证书.png`;
-  a.click();
+  const btn = $("#downloadPNG");
+  const original = btn.textContent;
+  btn.textContent = "⏳ 正在准备图片...";
+  try {
+    const resp = await fetch(currentCert.png);
+    if (!resp.ok) throw new Error("fetch failed");
+    const blob = await resp.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${certName}-冒险岛结营证书.png`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    btn.textContent = "✅ 已开始下载";
+  } catch (e) {
+    /* iOS 老版本兜底：新窗口打开原图，提示长按保存 */
+    window.open(currentCert.png, "_blank");
+    btn.textContent = "📸 长按图片可保存";
+  }
+  setTimeout(() => { btn.textContent = original; }, 2600);
 }
 
-function downloadPDF() {
+async function downloadPDF() {
   if (!currentCert) return;
-  const a = document.createElement("a");
-  a.href = currentCert.pdf;
-  a.download = `${certName}-冒险岛结营证书.pdf`;
-  a.click();
+  const btn = $("#downloadPDF");
+  const original = btn.textContent;
+  btn.textContent = "⏳ 正在准备PDF...";
+  try {
+    const resp = await fetch(currentCert.pdf);
+    if (!resp.ok) throw new Error("fetch failed");
+    const blob = await resp.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${certName}-冒险岛结营证书.pdf`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    btn.textContent = "✅ 已开始下载";
+  } catch (e) {
+    window.open(currentCert.pdf, "_blank");
+    btn.textContent = "📄 已在新窗口打开";
+  }
+  setTimeout(() => { btn.textContent = original; }, 2600);
 }
 
 /* ========== 初始化 ========== */
