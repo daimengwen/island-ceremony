@@ -194,9 +194,50 @@ const certificateList = [
 
 /* ========== 状态管理 ========== */
 const STORAGE_KEY = "ceremony_stones_v2";
+const UNLOCK_KEY = "island_unlock_name_v1";
 let litStones = new Set();
 let certName = "";
 let currentViewingWeek = null;
+
+/* ========== 学员名字验证门 ========== */
+function unlockApp(name, remember) {
+  if (remember) {
+    try { localStorage.setItem(UNLOCK_KEY, name); } catch(e) {}
+  }
+  $("#gateOverlay").style.display = "none";
+  document.body.classList.remove("gate-locked");
+  /* 自动带入宝贝名字 */
+  $("#certName").value = name;
+  $("#partnerSearch").value = name;
+}
+
+function lockApp() {
+  try { localStorage.removeItem(UNLOCK_KEY); } catch(e) {}
+  $("#gateOverlay").style.display = "flex";
+  document.body.classList.add("gate-locked");
+  $("#gateName").value = "";
+  $("#gateError").style.display = "none";
+  $("#gateName").focus();
+}
+
+function tryUnlock() {
+  const name = $("#gateName").value.trim();
+  const err = $("#gateError");
+  if (!name) {
+    err.textContent = "请输入宝贝的名字哦";
+    err.style.display = "block";
+    $("#gateName").focus();
+    return;
+  }
+  const matches = findCertificate(name);
+  if (matches.length === 0) {
+    err.innerHTML = `未找到「${name}」<br/>请确认输入的是宝贝报名时用的名字`;
+    err.style.display = "block";
+    return;
+  }
+  unlockApp(matches[0].name, true);
+}
+
 
 /* ========== 工具函数 ========== */
 const $ = (sel) => document.querySelector(sel);
@@ -567,12 +608,24 @@ function init() {
   renderStones();
   updateProgress();
 
+  /* 学员名字验证：已验证过的设备直接进入 */
+  let savedName = null;
+  try { savedName = localStorage.getItem(UNLOCK_KEY); } catch(e) {}
+  if (savedName && findCertificate(savedName).length > 0) {
+    unlockApp(savedName, false);
+  }
+
   /* 如果已全部点亮，显示奖状区 */
   if (litStones.size === 6) {
     $("#certificateSection").style.display = "block";
   }
 
   /* 事件绑定 */
+  $("#gateEnter").addEventListener("click", tryUnlock);
+  $("#gateName").addEventListener("keypress", (e) => {
+    if (e.key === "Enter") tryUnlock();
+  });
+  $("#switchChild").addEventListener("click", lockApp);
   $("#modalClose").addEventListener("click", closeModal);
   $("#modalOverlay").addEventListener("click", (e) => {
     if (e.target === $("#modalOverlay")) closeModal();

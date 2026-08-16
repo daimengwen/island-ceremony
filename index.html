@@ -14,7 +14,26 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
-  <body>
+  <body class="gate-locked">
+    <!-- ========== 学员名字验证门 ========== -->
+    <div class="gate-overlay" id="gateOverlay">
+      <div class="cloud-deco c1">☁️</div>
+      <div class="cloud-deco c2">☁️</div>
+      <div class="gate-card">
+        <div class="gate-stars">⭐ ✨ ⭐</div>
+        <p class="gate-eyebrow">Adventure Island</p>
+        <h1 class="gate-title">冒险岛结营庆典</h1>
+        <div class="gate-banner">幼小衔接 · 六周成长闯关</div>
+        <p class="gate-desc">这是冒险岛小勇士们的专属庆典<br/>请输入宝贝的名字，开启冒险之旅</p>
+        <div class="gate-form">
+          <input type="text" id="gateName" placeholder="宝贝的名字" maxlength="12" autocomplete="off" />
+          <button id="gateEnter" type="button">🏝️ 开启冒险</button>
+        </div>
+        <p class="gate-error" id="gateError" style="display:none;"></p>
+        <p class="gate-tip">名字无法进入？请联系咘妈育儿园的老师</p>
+      </div>
+    </div>
+
     <div class="ceremony-app">
       <!-- 云朵装饰 -->
       <div class="cloud-deco c1">☁️</div>
@@ -110,6 +129,7 @@
       <footer class="ceremony-footer">
         <p>冒险岛幼小衔接闯关 · 结营庆典</p>
         <p class="footer-sub">🌱 咘妈育儿园陪你成长 ✨</p>
+        <button id="switchChild" type="button" class="switch-child-btn">切换宝贝名字</button>
       </footer>
     </div>
 

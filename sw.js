@@ -1,4 +1,4 @@
-const CACHE_NAME = 'adventure-island-v21';
+const CACHE_NAME = 'adventure-island-v22';
 const urlsToCache = [
   '/',
   '/index.html',
