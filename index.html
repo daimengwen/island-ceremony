@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <meta name="theme-color" content="#C4A882" />
+    <title>冒险岛结营庆典 · 六周成长复盘</title>
+    <meta name="description" content="点亮六颗能量石，回顾六周成长故事，领取专属结营奖状" />
+    <meta property="og:title" content="冒险岛结营庆典" />
+    <meta property="og:description" content="六周社交情绪成长闯关，点亮能量石，领取专属奖状" />
+    <meta property="og:image" content="./assets/cover.jpeg" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="apple-touch-icon" href="./assets/icons/icon-192x192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="ceremony-app">
+      <!-- 云朵装饰 -->
+      <div class="cloud-deco c1">☁️</div>
+      <div class="cloud-deco c2">☁️</div>
+      <div class="cloud-deco c3">☁️</div>
+
+      <!-- 顶部藤蔓装饰 -->
+      <div class="vine-decoration">
+        <div class="vine-left">🌿🍃🌱</div>
+        <div class="vine-right">🌱🍃🌿</div>
+      </div>
+
+      <!-- ========== 英雄区 ========== -->
+      <header class="ceremony-hero">
+        <p class="hero-eyebrow">Adventure Island</p>
+        <!-- 3D金色标题 -->
+        <h1 class="hero-title-3d">冒险岛结营庆典</h1>
+        <!-- 绿色横幅副标题 -->
+        <div class="hero-subtitle-banner">幼小衔接 · 六周成长闯关</div>
+
+        <div class="hero-stars">⭐ ✨ ⭐ ✨ ⭐</div>
+        <p class="hero-desc">猫头鹰奶奶带领小动物们完成了六周闯关<br/>点亮每一颗能量石，回顾你的成长故事</p>
+
+        <!-- 羊皮纸进度卡 -->
+        <div class="progress-area">
+          <div class="progress-info">
+            <span>已点亮</span>
+            <strong id="litCount">0</strong>
+            <span>/ 6 颗能量石</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+      </header>
+
+      <!-- ========== 能量石路径 ========== -->
+      <section class="stone-section">
+        <div class="section-title">
+          <h2>🪨 点亮能量石</h2>
+          <p>点击每一颗石头，回顾这一周的故事与收获</p>
+        </div>
+        <div class="stone-path" id="stonePath"></div>
+      </section>
+
+      <!-- ========== 故事弹窗 ========== -->
+      <div class="stone-modal-overlay" id="modalOverlay">
+        <div class="stone-modal" id="stoneModal">
+          <button class="modal-close" id="modalClose">✕</button>
+          <div class="modal-content" id="modalContent"></div>
+        </div>
+      </div>
+
+      <!-- ========== 奖状区（全部点亮后解锁） ========== -->
+      <section class="certificate-section" id="certificateSection" style="display:none;">
+        <!-- 庆典横幅 -->
+        <div class="celebration-banner" id="celebrationBanner">
+          <h2>🎉 恭喜通关！</h2>
+          <p>你已集齐六颗能量石<br/>成为冒险岛认证小勇士！</p>
+        </div>
+        <!-- 奖状卡片 -->
+        <div class="cert-card">
+          <h3>🏅 领取专属奖状</h3>
+          <p>输入孩子的名字，匹配专属结营证书</p>
+          <div class="cert-input-row">
+            <input type="text" id="certName" placeholder="输入孩子名字" maxlength="12" />
+          </div>
+          <button id="generateCert" type="button" class="cert-main-btn">领取奖状</button>
+          <div class="cert-partner-hint" id="partnerHint" style="display:none;"></div>
+          <div class="cert-preview-wrap" id="certPreviewWrap" style="display:none;">
+            <div class="cert-preview" id="certPreview"></div>
+            <div class="cert-actions">
+              <button class="cert-btn download-png" id="downloadPNG" type="button">📥 保存图片</button>
+              <button class="cert-btn download-pdf" id="downloadPDF" type="button">📄 下载PDF奖状</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 搭档查询 ========== -->
+      <section class="partner-section">
+        <div class="partner-card">
+          <h3>🤝 查找闯关搭档</h3>
+          <p>输入孩子的名字，查看你的搭档是谁</p>
+          <div class="partner-search">
+            <input type="text" id="partnerSearch" placeholder="输入孩子名字" maxlength="12" />
+          </div>
+          <button id="searchPartner" type="button" class="partner-main-btn">查找搭档</button>
+          <div class="partner-result" id="partnerResult" style="display:none;"></div>
+        </div>
+      </section>
+
+      <!-- ========== 底部 ========== -->
+      <footer class="ceremony-footer">
+        <p>冒险岛幼小衔接闯关 · 结营庆典</p>
+        <p class="footer-sub">🦉 猫头鹰奶奶陪你成长 ✨</p>
+      </footer>
+    </div>
+
+    <!-- ========== 通关庆祝弹窗 ========== -->
+    <div class="celebration-overlay" id="celebrationOverlay">
+      <div class="celebration-popup">
+        <div class="cp-stars">⭐ ✨ ⭐ ✨ ⭐</div>
+        <div class="cp-emoji">🏆</div>
+        <h2>恭喜闯关成功！</h2>
+        <p>你已点亮全部六颗能量石<br/>完成了六周成长闯关之旅<br/>现在可以领取你的专属奖状啦！</p>
+        <button class="celebration-btn" id="celebrationBtn" type="button">🏅 去领奖状</button>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

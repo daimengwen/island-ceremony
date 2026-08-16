@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="purple gem">
+  <defs>
+    <radialGradient id="shine" cx="34%" cy="22%" r="56%">
+      <stop offset="0" stop-color="#f0ddff" stop-opacity="1"/>
+      <stop offset="0.35" stop-color="#c28cff" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#8646e8" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="depth" x1="20" y1="16" x2="98" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#c28cff"/>
+      <stop offset="0.5" stop-color="#8646e8"/>
+      <stop offset="1" stop-color="#4e1e9c"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-15%" width="140%" height="145%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#4e1e9c" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <path d="M27 18h66l18 28-51 62L9 46z" fill="url(#depth)" filter="url(#shadow)"/>
+  <path d="M27 18l15 28H9z" fill="#c28cff" opacity="0.88"/>
+  <path d="M42 46h36l-18 62z" fill="#8646e8" opacity="0.95"/>
+  <path d="M78 46h33l-51 62z" fill="#4e1e9c" opacity="0.72"/>
+  <path d="M27 18h66L78 46H42z" fill="url(#shine)"/>
+  <path d="M42 46L60 18l18 28z" fill="#f0ddff" opacity="0.55"/>
+  <path d="M26 23l-9 20 23-1z" fill="#fff" opacity="0.36"/>
+  <path d="M53 24l-7 13 17-1z" fill="#fff" opacity="0.42"/>
+  <path d="M28 18h65l18 28-51 62L9 46z" fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="3"/>
+</svg>

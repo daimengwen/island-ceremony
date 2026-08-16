@@ -1,0 +1,1401 @@
+/* ========== 冒险岛结营庆典 · 完整冒险游戏风格 ========== */
+
+@import url('https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;700;900&display=swap');
+
+:root {
+  /* 天空色系 */
+  --sky-light: #B8E0F0;
+  --sky: #87CEEB;
+  --sky-deep: #5BA3E0;
+
+  /* 森林色系 */
+  --forest: #43A047;
+  --forest-dark: #2E7D32;
+  --forest-deep: #1B5E20;
+  --leaf: #66BB6A;
+  --leaf-light: #81C784;
+
+  /* 大地色系 */
+  --parchment: #FDF6E3;
+  --parchment-warm: #F5E6C8;
+  --parchment-edge: #E6D2A0;
+  --parchment-dark: #C9A96E;
+
+  /* 木质色系 */
+  --wood: #8D6E63;
+  --wood-dark: #5D4037;
+  --wood-deep: #3E2723;
+  --wood-light: #A1887F;
+  --wood-highlight: #BCAAA4;
+
+  /* 宝石色系 */
+  --gem-red: #E53935;
+  --gem-red-light: #FF6B6B;
+  --gem-blue: #1E88E5;
+  --gem-blue-light: #64B5F6;
+  --gem-yellow: #FDD835;
+  --gem-yellow-light: #FFF176;
+  --gem-green: #43A047;
+  --gem-green-light: #81C784;
+  --gem-orange: #FB8C00;
+  --gem-orange-light: #FFB74D;
+  --gem-purple: #8E24AA;
+  --gem-purple-light: #BA68C8;
+
+  /* 通用 - 暖奶茶棕柔和色调 */
+  --gold: #D4A574;
+  --gold-dark: #B8860B;
+  --gold-deep: #8B6914;
+  --cream: #FFF8E1;
+  --milk-tea: #C4A882;
+  --milk-tea-light: #DCC8B0;
+  --milk-tea-dark: #A68B6B;
+  --milk-tea-deep: #8B7355;
+  --warm-cream: #FAF0E6;
+  --warm-highlight: #FFF5E8;
+  --mint: #E8F5E9;
+  --text: #6B5444;
+  --text-light: #9C8B7A;
+  --muted: #B5A99A;
+  --white: #FFFFFF;
+
+  --shadow-soft: 0 2px 8px rgba(93, 64, 55, 0.12);
+  --shadow-card: 0 4px 16px rgba(93, 64, 55, 0.15);
+  --shadow-deep: 0 8px 24px rgba(93, 64, 55, 0.25);
+  --radius: 16px;
+  --radius-sm: 10px;
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  color: var(--text);
+  /* 暖棕柔和渐变背景 */
+  background:
+    /* 远处暖色光晕 */
+    radial-gradient(ellipse 80% 30% at 50% 100%, rgba(139, 111, 71, 0.1), transparent 70%),
+    /* 暖色主背景 */
+    linear-gradient(180deg,
+      #F5E6D3 0%,
+      #FAF0E6 25%,
+      #FFF8E1 50%,
+      #FDF6E3 75%,
+      var(--warm-cream) 100%);
+  min-height: 100vh;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+  background-attachment: fixed;
+}
+
+button, input { font: inherit; }
+button { border: 0; cursor: pointer; }
+h1, h2, h3, p { margin-top: 0; }
+
+.ceremony-app {
+  width: min(100%, 480px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0 0 60px;
+  position: relative;
+}
+
+/* ========== 云朵装饰 ========== */
+.cloud-deco {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.85;
+  animation: cloudFloat 8s ease-in-out infinite alternate;
+}
+
+.cloud-deco.c1 { top: 10px; left: -20px; font-size: 28px; }
+.cloud-deco.c2 { top: 30px; right: -10px; font-size: 22px; animation-delay: -2s; }
+.cloud-deco.c3 { top: 120px; left: 50%; font-size: 20px; opacity: 0.5; animation-delay: -4s; }
+
+@keyframes cloudFloat {
+  from { transform: translateX(0); }
+  to { transform: translateX(15px); }
+}
+
+/* ========== 顶部藤蔓装饰 ========== */
+.vine-decoration {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 50px;
+  pointer-events: none;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 10px 0;
+  font-size: 22px;
+  opacity: 0.7;
+}
+
+/* ========== 英雄区 ========== */
+.ceremony-hero {
+  margin: 0 14px;
+  padding: 30px 0 20px;
+  position: relative;
+  text-align: center;
+  z-index: 2;
+}
+
+/* 圆润卡通标题 - 暖奶茶棕+柔和高光 */
+.hero-title-3d {
+  font-family: "ZCOOL KuaiLe", "Noto Sans SC", sans-serif;
+  font-size: 40px;
+  font-weight: normal;
+  color: var(--milk-tea);
+  /* 柔和高光+轻阴影，无厚重描边 */
+  text-shadow:
+    0 1px 0 var(--warm-highlight),
+    0 2px 3px rgba(166, 139, 107, 0.2),
+    0 0 24px rgba(220, 200, 176, 0.3);
+  letter-spacing: 4px;
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+
+.hero-eyebrow {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: var(--milk-tea-dark);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  opacity: 0.7;
+}
+
+/* 暖奶茶棕横幅副标题 */
+.hero-subtitle-banner {
+  display: inline-block;
+  background: linear-gradient(180deg, var(--milk-tea-light) 0%, var(--milk-tea) 50%, var(--milk-tea-dark) 100%);
+  color: #FFF8E1;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 8px 24px;
+  border-radius: 6px 6px 20px 20px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 245, 232, 0.4),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.1),
+    0 4px 10px rgba(166, 139, 107, 0.25);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  margin-bottom: 14px;
+}
+
+.hero-stars {
+  font-size: 14px;
+  letter-spacing: 6px;
+  margin: 8px 0 12px;
+  animation: twinkle 2s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.4; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1.05); }
+}
+
+.hero-desc {
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 14px;
+  margin: 0 30px 18px;
+}
+
+/* 羊皮纸进度卡（参考证书羊皮纸风格） */
+.progress-area {
+  margin: 0 20px;
+  background:
+    /* 纸张纹理 */
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 50% 0%, var(--parchment) 0%, var(--parchment-warm) 80%, var(--parchment-edge) 100%);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  border: 2px solid var(--parchment-dark);
+  box-shadow:
+    0 0 0 1px var(--wood),
+    var(--shadow-card);
+  position: relative;
+}
+
+/* 羊皮纸内框虚线 */
+.progress-area::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed rgba(141, 110, 99, 0.3);
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+.progress-info {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--text-light);
+  margin-bottom: 12px;
+}
+
+.progress-info strong {
+  font-size: 36px;
+  color: var(--wood-dark);
+  font-family: "ZCOOL KuaiLe", sans-serif;
+  font-weight: normal;
+  margin: 0 2px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.progress-track {
+  height: 16px;
+  background: var(--parchment-edge);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 2px solid var(--parchment-dark);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15);
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg,
+    var(--gem-red) 0%, var(--gem-orange) 20%, var(--gem-yellow) 40%,
+    var(--gem-green) 60%, var(--gem-blue) 80%, var(--gem-purple) 100%);
+  border-radius: 999px;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 12px rgba(255, 215, 0, 0.4);
+}
+
+/* ========== 区块标题 ========== */
+.section-title {
+  text-align: center;
+  margin: 28px 0 16px;
+  padding: 0 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.section-title h2 {
+  font-family: "ZCOOL KuaiLe", sans-serif;
+  font-size: 22px;
+  color: var(--wood-dark);
+  margin-bottom: 4px;
+  text-shadow:
+    0 1px 0 var(--wood-light),
+    0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.section-title p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* 装饰分隔线 */
+.section-title::after {
+  content: "🌿";
+  display: block;
+  font-size: 16px;
+  margin-top: 6px;
+}
+
+/* ========== 能量石路径 ========== */
+.stone-section {
+  padding: 0 14px;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.stone-path {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  padding: 24px 12px;
+  /* 羊皮纸地图底色（参考藏宝图风格） */
+  background:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 50% 50%, var(--parchment) 0%, var(--parchment-warm) 70%, var(--parchment-edge) 100%);
+  border-radius: var(--radius);
+  border: 2px solid var(--parchment-dark);
+  box-shadow:
+    0 0 0 1px var(--wood),
+    var(--shadow-card);
+  position: relative;
+}
+
+/* 地图虚线路径 */
+.stone-path::before {
+  content: "";
+  position: absolute;
+  top: 50%; left: 15%; right: 15%;
+  height: 2px;
+  border-top: 3px dashed var(--parchment-dark);
+  opacity: 0.5;
+  z-index: 0;
+}
+
+.stone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.3s;
+  position: relative;
+  z-index: 1;
+}
+
+.stone:active { transform: scale(0.92); }
+
+.stone-inner {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* 灰石头底色 */
+  background: radial-gradient(circle at 35% 35%, #d8d8d8, #a8a8a8);
+  border: 3px solid #9a9a9a;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.4),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.15),
+    0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.stone-gem {
+  width: 48px;
+  height: 48px;
+  filter: grayscale(1) opacity(0.3);
+  transition: all 0.5s;
+  z-index: 2;
+}
+
+/* 点亮状态 */
+.stone.lit .stone-inner {
+  border-color: var(--stone-color, var(--gold));
+  background: radial-gradient(circle at 35% 35%, var(--white), #f8f8f8);
+  box-shadow:
+    0 0 24px var(--stone-glow, rgba(255, 215, 0, 0.5)),
+    0 0 12px var(--stone-glow, rgba(255, 215, 0, 0.3)),
+    inset 0 2px 4px rgba(255, 255, 255, 0.6),
+    0 4px 16px rgba(0, 0, 0, 0.12);
+  animation: stoneGlow 0.8s ease-out;
+}
+
+@keyframes stoneGlow {
+  0% { transform: scale(0.7); box-shadow: 0 0 0 var(--stone-color); }
+  40% { transform: scale(1.2); box-shadow: 0 0 40px var(--stone-glow), 0 0 20px var(--stone-glow); }
+  70% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+.stone.lit .stone-gem {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+  animation: gemShine 0.6s ease-out 0.2s both;
+}
+
+@keyframes gemShine {
+  0% { transform: scale(0.5) rotate(-15deg); opacity: 0; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+.stone-label {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.stone.lit .stone-label { color: var(--stone-color, var(--wood-dark)); }
+
+.stone-name {
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--text);
+  margin-top: 2px;
+  font-family: "ZCOOL KuaiLe", sans-serif;
+}
+
+.stone.lit .stone-name {
+  color: var(--stone-color, var(--wood-dark));
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* 完成勾选 */
+.stone-check {
+  position: absolute;
+  top: -2px; right: -2px;
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--forest);
+  color: #fff;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 900;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  border: 2px solid #fff;
+  z-index: 3;
+}
+
+.stone.lit .stone-check {
+  display: flex;
+  animation: checkPop 0.4s ease-out 0.3s both;
+}
+
+@keyframes checkPop {
+  0% { transform: scale(0) rotate(-90deg); }
+  60% { transform: scale(1.3) rotate(10deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+/* ========== 故事弹窗 ========== */
+.stone-modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(62, 39, 35, 0.6);
+  z-index: 1000;
+  align-items: flex-end;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+
+.stone-modal-overlay.active {
+  display: flex;
+  animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.stone-modal {
+  width: min(100%, 480px);
+  max-height: 85vh;
+  overflow-y: auto;
+  /* 羊皮纸背景（参考证书纸张） */
+  background:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 50% 0%, var(--parchment) 0%, var(--parchment-warm) 80%, var(--parchment-edge) 100%);
+  border-radius: 24px 24px 0 0;
+  padding: 24px 18px 36px;
+  position: relative;
+  animation: scrollUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border-top: 3px solid var(--wood);
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.2);
+}
+
+/* 弹窗内框虚线 */
+.stone-modal::before {
+  content: "";
+  position: absolute;
+  inset: 8px 8px 0;
+  border: 1px dashed rgba(141, 110, 99, 0.25);
+  border-radius: 20px 20px 0 0;
+  pointer-events: none;
+}
+
+@keyframes scrollUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px; right: 16px;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--wood);
+  color: #fff;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  box-shadow:
+    inset 0 1px 0 var(--wood-light),
+    0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.modal-close:active { background: var(--wood-dark); transform: scale(0.9); }
+
+.modal-content { margin-top: 8px; position: relative; z-index: 2; }
+
+/* 弹窗头部 */
+.mc-header { text-align: center; margin-bottom: 18px; }
+
+.mc-gem-circle {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 35% 35%, var(--white), #f8f8f8);
+  border: 3px solid var(--stone-color, var(--wood));
+  box-shadow:
+    0 0 20px var(--stone-glow, rgba(255, 215, 0, 0.3)),
+    0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.mc-gem-circle img { width: 44px; height: 44px; }
+
+.mc-week {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.mc-gem-name {
+  font-family: "ZCOOL KuaiLe", sans-serif;
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.mc-character { font-size: 15px; font-weight: 700; color: var(--text-light); }
+.mc-character .emoji { font-size: 22px; }
+
+/* 弹窗内容区块 */
+.mc-section {
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--parchment-dark);
+}
+
+.mc-section.gold { background: rgba(255, 248, 220, 0.7); border-color: var(--gold-dark); }
+.mc-section.blue { background: rgba(227, 240, 255, 0.6); border-color: rgba(45, 140, 255, 0.2); }
+.mc-section.pink { background: rgba(255, 238, 242, 0.6); border-color: rgba(255, 113, 151, 0.2); }
+
+.mc-section strong {
+  display: block;
+  font-size: 13px;
+  color: var(--wood-dark);
+  margin-bottom: 6px;
+  font-weight: 800;
+}
+
+.mc-section p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+  color: var(--text);
+}
+
+/* 挑战任务 */
+.mc-challenges { margin-bottom: 14px; }
+
+.mc-challenges > strong {
+  display: block;
+  font-size: 13px;
+  color: var(--wood-dark);
+  margin-bottom: 10px;
+  font-weight: 800;
+}
+
+.mc-challenge-item {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.5);
+  margin-bottom: 8px;
+  border: 1px solid var(--parchment-dark);
+  border-left: 4px solid var(--forest);
+}
+
+.mc-challenge-item .ci-day {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--forest-dark);
+  margin-bottom: 4px;
+  font-family: "ZCOOL KuaiLe", sans-serif;
+}
+
+.mc-challenge-item .ci-desc {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-light);
+}
+
+/* 成长收获 */
+.mc-harvest {
+  text-align: center;
+  padding: 18px 16px;
+  border-radius: var(--radius-sm);
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 248, 220, 0.9), rgba(255, 215, 0, 0.15));
+  border: 2px dashed var(--gold-dark);
+  position: relative;
+}
+
+.mc-harvest::before {
+  content: "🌟";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 20px;
+  background: var(--parchment);
+  padding: 0 6px;
+}
+
+.mc-harvest strong {
+  display: block;
+  font-size: 13px;
+  color: var(--wood-dark);
+  margin-bottom: 8px;
+}
+
+.mc-harvest p {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--wood-dark);
+  margin: 0;
+  line-height: 1.5;
+  font-family: "ZCOOL KuaiLe", sans-serif;
+}
+
+/* ========== 奖状区 ========== */
+.certificate-section {
+  margin: 28px 14px 0;
+  position: relative;
+  z-index: 2;
+}
+
+/* 锁定状态 */
+.cert-locked {
+  text-align: center;
+  padding: 36px 24px;
+  border-radius: var(--radius);
+  background:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 50% 30%, var(--parchment) 0%, var(--parchment-warm) 70%, var(--parchment-edge) 100%);
+  border: 2px solid var(--parchment-dark);
+  box-shadow: 0 0 0 1px var(--wood), var(--shadow-card);
+  position: relative;
+}
+
+.cert-locked::before {
+  content: "🗺️";
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 36px;
+  background: linear-gradient(180deg, #C8E6C9, #FFF8E1);
+  padding: 0 10px;
+  border-radius: 50%;
+}
+
+.lock-icon {
+  font-size: 48px;
+  margin-bottom: 14px;
+  display: block;
+  animation: lockShake 3s ease-in-out infinite;
+}
+
+@keyframes lockShake {
+  0%, 90%, 100% { transform: rotate(0); }
+  92% { transform: rotate(-5deg); }
+  94% { transform: rotate(5deg); }
+  96% { transform: rotate(-3deg); }
+}
+
+.cert-locked p {
+  font-size: 14px;
+  color: var(--text-light);
+  line-height: 1.7;
+}
+
+.lock-gems {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.lock-gem-item {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: #c8c8c8;
+  transition: all 0.5s;
+  border: 2px solid #aaa;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.lock-gem-item.lit {
+  background: var(--gem-c, var(--gold));
+  border-color: var(--gem-c, var(--gold));
+  box-shadow: 0 0 10px var(--gem-c, var(--gold));
+  animation: lockGemPop 0.5s ease-out;
+}
+
+@keyframes lockGemPop {
+  0% { transform: scale(0.5); }
+  60% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* 解锁状态 */
+.cert-unlocked { animation: certUnlock 1s ease-out; }
+
+@keyframes certUnlock {
+  0% { opacity: 0; transform: scale(0.85) translateY(20px); }
+  60% { opacity: 1; transform: scale(1.03) translateY(0); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* 庆典横幅 - 森林绿色横幅（参考宣传图） */
+.celebration-banner {
+  text-align: center;
+  padding: 26px 24px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--forest) 0%, var(--forest-dark) 60%, var(--forest-deep) 100%);
+  color: #fff;
+  margin-bottom: 16px;
+  box-shadow:
+    inset 0 2px 0 rgba(129, 199, 132, 0.4),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.2),
+    var(--shadow-deep);
+  border: 2px solid var(--wood-dark);
+  position: relative;
+}
+
+.celebration-banner::before {
+  content: "🎉";
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 32px;
+  background: var(--cream);
+  padding: 0 8px;
+  border-radius: 50%;
+}
+
+.celebration-banner h2 {
+  font-family: "ZCOOL KuaiLe", sans-serif;
+  font-size: 26px;
+  margin-bottom: 8px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.celebration-banner p {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* 奖状卡片 - 羊皮纸宝箱风格 */
+.cert-card {
+  padding: 24px 20px;
+  border-radius: var(--radius);
+  background:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 50% 0%, var(--parchment) 0%, var(--parchment-warm) 80%, var(--parchment-edge) 100%);
+  box-shadow:
+    0 0 0 1px var(--wood),
+    var(--shadow-deep);
+  text-align: center;
+  border: 3px solid var(--wood);
+  position: relative;
+  overflow: visible;
+}
+
+/* 宝箱装饰角标 */
+.cert-card::before { content: "🧭"; position: absolute; top: 10px; left: 14px; font-size: 24px; opacity: 0.25; pointer-events: none; z-index: 0; }
+.cert-card::after { content: "🔑"; position: absolute; top: 10px; right: 14px; font-size: 24px; opacity: 0.25; pointer-events: none; z-index: 0; }
+
+.cert-card h3 { position: relative; z-index: 1; }
+.cert-card > p { position: relative; z-index: 1; }
+.cert-input-row { position: relative; z-index: 1; }
+.cert-partner-hint { position: relative; z-index: 1; }
+.cert-preview-wrap { position: relative; z-index: 1; }
+
+.cert-card h3 {
+  font-family: "ZCOOL KuaiLe", sans-serif;
+  font-size: 22px;
+  color: var(--wood-dark);
+  margin-bottom: 6px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.cert-card > p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+/* 输入区 */
+.cert-input-row {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0;
+}
+
+.cert-input-row input {
+  width: 220px;
+  max-width: 80%;
+  padding: 13px 18px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--parchment-dark);
+  background: rgba(255, 255, 255, 0.8);
+  font-size: 15px;
+  text-align: center;
+  outline: none;
+  transition: all 0.3s;
+  color: var(--text);
+}
+
+.cert-input-row input::placeholder { color: var(--muted); }
+
+.cert-input-row input:focus {
+  border-color: var(--wood);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(141, 110, 99, 0.1);
+}
+
+/* ========== 领取奖状主按钮 ========== */
+.cert-main-btn {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  padding: 16px 24px;
+  border-radius: 14px;
+  font-weight: 800;
+  font-size: 16px;
+  font-family: "ZCOOL KuaiLe", sans-serif;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  position: relative;
+  z-index: 1;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  /* 暖奶茶棕渐变 */
+  background: linear-gradient(180deg, var(--milk-tea-light) 0%, var(--milk-tea) 50%, var(--milk-tea-dark) 100%);
+  color: #FFF8E1;
+  /* 柔和阴影 */
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 232, 0.4),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.08),
+    0 6px 16px rgba(166, 139, 107, 0.3),
+    0 2px 4px rgba(139, 115, 85, 0.15);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  /* 轻微浮动动效 */
+  animation: certBtnFloat 2.8s ease-in-out infinite;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cert-main-btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 232, 0.4),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.08),
+    0 10px 24px rgba(166, 139, 107, 0.4),
+    0 3px 6px rgba(139, 115, 85, 0.2);
+}
+
+.cert-main-btn:active {
+  transform: translateY(2px);
+  animation: none;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.15),
+    0 2px 8px rgba(166, 139, 107, 0.25);
+}
+
+/* 柔和呼吸浮动 */
+@keyframes certBtnFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+/* 减少动效偏好 */
+@media (prefers-reduced-motion: reduce) {
+  .cert-main-btn { animation: none; }
+}
+
+/* ========== 其他游戏风按钮（保存图片/下载PDF） ========== */
+.cert-btn {
+  padding: 14px 20px;
+  border-radius: var(--radius-sm);
+  font-weight: 800;
+  font-size: 14px;
+  white-space: nowrap;
+  position: relative;
+  transition: all 0.15s;
+  font-family: "ZCOOL KuaiLe", sans-serif;
+  letter-spacing: 0.03em;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* 金色按钮 - 保存图片 */
+.cert-btn.download-png {
+  background: linear-gradient(180deg, #FFE082 0%, var(--gold) 40%, var(--gold-dark) 100%);
+  color: var(--wood-dark);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.1),
+    0 4px 0 var(--gold-deep),
+    0 6px 10px rgba(255, 179, 0, 0.3);
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.3);
+}
+
+.cert-btn.download-png:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.15),
+    0 1px 0 var(--gold-deep),
+    0 2px 6px rgba(255, 179, 0, 0.3);
+}
+
+/* 木质按钮 - 下载PDF */
+.cert-btn.download-pdf {
+  background: linear-gradient(180deg, var(--wood-light) 0%, var(--wood) 50%, var(--wood-dark) 100%);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 var(--wood-highlight),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.2),
+    0 4px 0 var(--wood-deep),
+    0 6px 10px rgba(93, 64, 55, 0.3);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.cert-btn.download-pdf:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.2),
+    0 1px 0 var(--wood-deep),
+    0 2px 6px rgba(93, 64, 55, 0.3);
+}
+
+/* 搭档提示 */
+.cert-partner-hint {
+  font-size: 14px;
+  color: var(--forest-dark);
+  margin-bottom: 12px;
+  padding: 12px 16px;
+  background: rgba(124, 179, 66, 0.15);
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(124, 179, 66, 0.3);
+  line-height: 1.6;
+}
+
+/* 错误提示 - 红色醒目 */
+.cert-partner-hint.hint-error {
+  background: rgba(229, 57, 53, 0.1);
+  border: 2px solid rgba(229, 57, 53, 0.4);
+  color: #c62828;
+  font-size: 15px;
+  font-weight: 600;
+  animation: hintShake 0.5s ease;
+}
+
+.cert-partner-hint.hint-error strong {
+  color: #e53935;
+  font-size: 15px;
+}
+
+@keyframes hintShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+/* 输入框空值震动 */
+@keyframes inputShake {
+  0%, 100% { transform: translateX(0); border-color: var(--parchment-dark); }
+  20% { transform: translateX(-8px); border-color: #e53935; }
+  40% { transform: translateX(8px); border-color: #e53935; }
+  60% { transform: translateX(-5px); border-color: #e53935; }
+  80% { transform: translateX(5px); border-color: #e53935; }
+}
+
+/* 奖状预览 */
+.cert-preview-wrap {
+  margin-top: 20px;
+  position: relative;
+}
+
+.cert-preview-wrap::before {
+  content: "✨ 奖状已揭晓 ✨";
+  display: block;
+  text-align: center;
+  font-family: "ZCOOL KuaiLe", sans-serif;
+  font-size: 14px;
+  color: var(--gold-dark);
+  margin-bottom: 10px;
+  letter-spacing: 0.1em;
+  animation: revealText 0.6s ease-out;
+}
+
+@keyframes revealText {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cert-preview {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.2),
+    0 0 0 3px var(--wood),
+    0 0 0 5px var(--parchment-dark);
+  animation: certReveal 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes certReveal {
+  0% { transform: scale(0.3) rotateY(90deg); opacity: 0; }
+  50% { transform: scale(1.05) rotateY(0); opacity: 1; }
+  100% { transform: scale(1) rotateY(0); }
+}
+
+.cert-preview img { width: 100%; display: block; }
+
+/* 下载按钮区 */
+.cert-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.cert-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+/* ========== 搭档查询 ========== */
+.partner-section {
+  margin: 28px 14px 0;
+  position: relative;
+  z-index: 2;
+}
+
+/* 搭档卡片 - 与奖状卡片统一风格 */
+.partner-card {
+  padding: 24px 20px;
+  border-radius: var(--radius);
+  background:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 50% 0%, var(--parchment) 0%, var(--parchment-warm) 80%, var(--parchment-edge) 100%);
+  box-shadow:
+    0 0 0 1px var(--wood),
+    var(--shadow-deep);
+  text-align: center;
+  border: 3px solid var(--wood);
+  position: relative;
+  overflow: visible;
+}
+
+/* 卡片装饰角标 */
+.partner-card::before { content: "🧭"; position: absolute; top: 10px; left: 14px; font-size: 24px; opacity: 0.25; pointer-events: none; z-index: 0; }
+.partner-card::after { content: "🤝"; position: absolute; top: 10px; right: 14px; font-size: 24px; opacity: 0.25; pointer-events: none; z-index: 0; }
+
+.partner-card h3 { position: relative; z-index: 1; }
+.partner-card > p { position: relative; z-index: 1; }
+.partner-search { position: relative; z-index: 1; }
+.partner-main-btn { position: relative; z-index: 1; }
+.partner-result { position: relative; z-index: 1; }
+
+.partner-card h3 {
+  font-family: "ZCOOL KuaiLe", sans-serif;
+  font-size: 22px;
+  color: var(--wood-dark);
+  margin-bottom: 6px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.partner-card > p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.partner-search {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0;
+}
+
+.partner-search input {
+  width: 220px;
+  max-width: 80%;
+  padding: 13px 18px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--parchment-dark);
+  background: rgba(255, 255, 255, 0.8);
+  font-size: 15px;
+  text-align: center;
+  outline: none;
+  transition: all 0.3s;
+  color: var(--text);
+}
+
+.partner-search input::placeholder { color: var(--muted); }
+
+.partner-search input:focus {
+  border-color: var(--wood);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(141, 110, 99, 0.1);
+}
+
+/* ========== 查找搭档主按钮（与领奖按钮统一暖奶茶棕） ========== */
+.partner-main-btn {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  padding: 16px 24px;
+  border-radius: 14px;
+  font-weight: 800;
+  font-size: 16px;
+  font-family: "ZCOOL KuaiLe", sans-serif;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  position: relative;
+  z-index: 1;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  /* 暖奶茶棕渐变（与领奖按钮统一） */
+  background: linear-gradient(180deg, var(--milk-tea-light) 0%, var(--milk-tea) 50%, var(--milk-tea-dark) 100%);
+  color: #FFF8E1;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 232, 0.4),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.08),
+    0 6px 16px rgba(166, 139, 107, 0.3),
+    0 2px 4px rgba(139, 115, 85, 0.15);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  animation: certBtnFloat 2.8s ease-in-out infinite;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.partner-main-btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 232, 0.4),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.08),
+    0 10px 24px rgba(166, 139, 107, 0.4),
+    0 3px 6px rgba(139, 115, 85, 0.2);
+}
+
+.partner-main-btn:active {
+  transform: translateY(2px);
+  animation: none;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.15),
+    0 2px 8px rgba(166, 139, 107, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partner-main-btn { animation: none; }
+}
+
+.partner-result {
+  padding: 18px;
+  border-radius: var(--radius);
+  background:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 50% 0%, var(--parchment) 0%, var(--parchment-warm) 80%, var(--parchment-edge) 100%);
+  box-shadow: 0 0 0 1px var(--wood), var(--shadow-card);
+  text-align: center;
+  border: 2px solid var(--parchment-dark);
+  animation: certReveal 0.4s ease-out;
+}
+
+.partner-result .pr-character { font-size: 32px; margin-bottom: 10px; }
+
+.partner-result .pr-name {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--wood-dark);
+  font-family: "ZCOOL KuaiLe", sans-serif;
+}
+
+.partner-result .pr-partner {
+  font-size: 15px;
+  color: var(--text);
+  margin-top: 8px;
+}
+
+.partner-result .pr-arrow {
+  font-size: 22px;
+  margin: 6px 0;
+  color: var(--gold-dark);
+}
+
+/* ========== 底部 ========== */
+.ceremony-footer {
+  text-align: center;
+  margin-top: 40px;
+  padding: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.ceremony-footer::before {
+  content: "";
+  display: block;
+  width: 60%;
+  margin: 0 auto 16px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--parchment-dark), transparent);
+}
+
+.ceremony-footer p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.footer-sub { font-size: 12px !important; }
+
+/* ========== 五彩纸屑 ========== */
+.confetti-piece {
+  position: fixed;
+  top: -10px;
+  width: 10px;
+  height: 10px;
+  z-index: 999;
+  pointer-events: none;
+  animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+  to { transform: translateY(100vh) rotate(720deg); }
+}
+
+/* ========== 响应式 ========== */
+@media (max-width: 360px) {
+  .stone-inner { width: 76px; height: 76px; }
+  .stone-gem { width: 40px; height: 40px; }
+  .hero-title-3d { font-size: 30px; }
+  .stone-path { gap: 14px; padding: 20px 8px; }
+  /* 窄屏确保输入框+按钮不被挤压 */
+  .cert-input-row { flex-wrap: wrap; }
+  .cert-input-row input { flex: 1 1 100%; }
+  .cert-input-row button { width: 100%; padding: 14px; }
+  .cert-actions { flex-wrap: wrap; }
+  .cert-btn { flex: 1 1 100%; }
+}
+
+@media (min-width: 481px) {
+  .stone-path { grid-template-columns: repeat(6, 1fr); gap: 16px; }
+}
+
+/* ========== 通关庆祝弹窗 ========== */
+.celebration-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  pointer-events: none;
+}
+
+.celebration-overlay.active {
+  display: flex;
+  pointer-events: auto;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.celebration-popup {
+  background:
+    radial-gradient(ellipse at 50% 0%, var(--parchment) 0%, var(--parchment-warm) 70%, var(--parchment-edge) 100%);
+  border: 3px solid var(--gold);
+  border-radius: 24px;
+  padding: 36px 28px 28px;
+  text-align: center;
+  max-width: 360px;
+  width: 100%;
+  box-shadow:
+    0 0 0 1px var(--wood-dark),
+    0 0 30px rgba(255, 183, 0, 0.3),
+    0 20px 60px rgba(0, 0, 0, 0.4);
+  animation: cpPopIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+}
+
+@keyframes cpPopIn {
+  0% { opacity: 0; transform: scale(0.5) translateY(40px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.cp-stars {
+  font-size: 16px;
+  letter-spacing: 4px;
+  margin-bottom: 8px;
+  animation: starTwinkle 2s ease-in-out infinite;
+}
+
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.cp-emoji {
+  font-size: 64px;
+  margin-bottom: 12px;
+  animation: trophyBounce 1.5s ease-in-out infinite;
+}
+
+@keyframes trophyBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-8px) scale(1.05); }
+}
+
+.celebration-popup h2 {
+  font-family: "ZCOOL KuaiLe", sans-serif;
+  font-size: 28px;
+  color: var(--gold-deep);
+  text-shadow: 0 2px 0 var(--parchment-edge);
+  margin-bottom: 12px;
+}
+
+.celebration-popup p {
+  font-size: 15px;
+  color: var(--text);
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+
+.celebration-btn {
+  font-family: "ZCOOL KuaiLe", sans-serif;
+  font-size: 18px;
+  color: #fff;
+  padding: 14px 36px;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  background: linear-gradient(180deg, var(--leaf) 0%, var(--forest) 50%, var(--forest-dark) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(129, 199, 132, 0.5),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.2),
+    0 4px 0 var(--forest-deep),
+    0 6px 12px rgba(46, 125, 50, 0.3);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  transition: transform 0.15s, box-shadow 0.15s;
+  letter-spacing: 1px;
+}
+
+.celebration-btn:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1px 0 rgba(129, 199, 132, 0.5),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.2),
+    0 1px 0 var(--forest-deep),
+    0 2px 6px rgba(46, 125, 50, 0.3);
+}
