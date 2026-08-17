@@ -245,6 +245,7 @@ function lightStone(weekId) {
     saveProgress();
     updateStoneVisual(weekId);
     updateProgress();
+    playSFX("./assets/audio/gem-glow.mp3");
     if (litStones.size === 6) {
       setTimeout(() => showCelebration(), 600);
     }
@@ -353,6 +354,7 @@ function closeModal() {
 function showCelebration() {
   $("#celebrationOverlay").classList.add("active");
   document.body.style.overflow = "hidden";
+  playSFX("./assets/audio/win.mp3");
   launchConfetti();
 }
 
@@ -561,11 +563,99 @@ async function downloadPDF() {
   setTimeout(() => { btn.textContent = original; }, 2600);
 }
 
+/* ========== 背景音乐与音效 ========== */
+const audioCtx = window.AudioContext || window.webkitAudioContext;
+let audioPlayer = audioCtx ? new audioCtx() : null;
+let bgmBuffer = null;
+let bgmSource = null;
+let bgmGain = null;
+let bgmPlaying = false;
+let audioUnlocked = false;
+
+const MUSIC_PREF = "island_music_on_v1";
+
+function preloadAudio() {
+  if (!audioPlayer) return;
+  fetch("./assets/audio/bgm.mp3")
+    .then(r => r.arrayBuffer())
+    .then(buf => audioPlayer.decodeAudioData(buf))
+    .then(d => { bgmBuffer = d; })
+    .catch(() => {});
+}
+
+function playBGM() {
+  if (!audioPlayer || !bgmBuffer || bgmPlaying) return;
+  bgmSource = audioPlayer.createBufferSource();
+  bgmSource.buffer = bgmBuffer;
+  bgmSource.loop = true;
+  bgmGain = audioPlayer.createGain();
+  bgmGain.gain.value = 0.5;
+  bgmSource.connect(bgmGain).connect(audioPlayer.destination);
+  bgmSource.start();
+  bgmPlaying = true;
+}
+
+function stopBGM() {
+  if (bgmSource) { try { bgmSource.stop(); } catch(e) {} bgmSource = null; }
+  bgmPlaying = false;
+}
+
+function setMusicOn(on) {
+  try { localStorage.setItem(MUSIC_PREF, on ? "1" : "0"); } catch(e) {}
+  const btn = $("#musicToggle");
+  if (on) { playBGM(); btn.classList.remove("muted"); btn.classList.add("playing"); btn.textContent = "🎵"; }
+  else { stopBGM(); btn.classList.add("muted"); btn.classList.remove("playing"); btn.textContent = "🔇"; }
+}
+
+function toggleMusic() {
+  if (!audioPlayer) return;
+  if (audioPlayer.state === "suspended") audioPlayer.resume().catch(()=>{});
+  const on = !bgmPlaying;
+  setMusicOn(on);
+}
+
+/* 播放一次性音效 */
+function playSFX(file) {
+  if (!audioPlayer || audioPlayer.state === "suspended") return;
+  fetch(file)
+    .then(r => r.arrayBuffer())
+    .then(buf => audioPlayer.decodeAudioData(buf))
+    .then(b => {
+      const src = audioPlayer.createBufferSource();
+      src.buffer = b;
+      const g = audioPlayer.createGain();
+      g.gain.value = 0.8;
+      src.connect(g).connect(audioPlayer.destination);
+      src.start();
+    })
+    .catch(() => {});
+}
+
+function unlockAudio() {
+  if (!audioPlayer || audioUnlocked) return;
+  if (audioPlayer.state === "suspended") audioPlayer.resume().catch(()=>{});
+  audioUnlocked = true;
+  let wantOn = true;
+  try { wantOn = localStorage.getItem(MUSIC_PREF) !== "0"; } catch(e) {}
+  if (wantOn) setMusicOn(true);
+}
+
 /* ========== 初始化 ========== */
 function init() {
   loadProgress();
   renderStones();
   updateProgress();
+
+  /* 音频初始化 */
+  preloadAudio();
+  let savedMusic = true;
+  try { savedMusic = localStorage.getItem(MUSIC_PREF) !== "0"; } catch(e) {}
+  const btn = $("#musicToggle");
+  if (!savedMusic) { btn.classList.add("muted"); btn.textContent = "🔇"; }
+  btn.addEventListener("click", toggleMusic);
+  document.addEventListener("click", unlockAudio, { once: true });
+  document.addEventListener("touchstart", unlockAudio, { once: true });
+  document.addEventListener("scroll", unlockAudio, { once: true });
 
   /* 如果已全部点亮，显示奖状区 */
   if (litStones.size === 6) {
