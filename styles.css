@@ -1417,21 +1417,3 @@ h1, h2, h3, p { margin-top: 0; }
 .cert-preview img { -webkit-touch-callout: default; }
 
 
-/* ========== 背景音乐开关 ========== */
-.music-toggle {
-  position: fixed; top: 14px; right: 14px; z-index: 8000;
-  width: 46px; height: 46px; border-radius: 50%;
-  border: 2px solid var(--parchment-dark);
-  background: rgba(255, 248, 220, 0.92);
-  box-shadow: 0 3px 10px rgba(139, 105, 20, 0.25);
-  font-size: 20px; cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  transition: transform 0.15s, box-shadow 0.15s;
-}
-.music-toggle:active { transform: scale(0.92); }
-.music-toggle.muted {
-  filter: grayscale(1); opacity: 0.6;
-}
-/* 播放时音符旋转动效 */
-.music-toggle.playing { animation: musicSpin 6s linear infinite; }
-@keyframes musicSpin { from { transform: rotate(0); } to { transform: rotate(360deg); } }

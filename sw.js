@@ -1,11 +1,10 @@
-const CACHE_NAME = 'adventure-island-v32';
+const CACHE_NAME = 'adventure-island-v33';
 const urlsToCache = [
   '/',
   '/index.html',
   '/styles.css',
   '/app.js',
   '/manifest.json',
-  '/assets/audio/bgm.mp3',
   '/assets/audio/gem-glow.mp3',
   '/assets/audio/win.mp3'
 ];
