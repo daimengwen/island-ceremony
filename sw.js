@@ -1,10 +1,13 @@
-const CACHE_NAME = 'adventure-island-v29';
+const CACHE_NAME = 'adventure-island-v30';
 const urlsToCache = [
   '/',
   '/index.html',
   '/styles.css',
   '/app.js',
-  '/manifest.json'
+  '/manifest.json',
+  '/assets/audio/bgm.mp3',
+  '/assets/audio/gem-glow.mp3',
+  '/assets/audio/win.mp3'
 ];
 
 self.addEventListener('install', (event) => {

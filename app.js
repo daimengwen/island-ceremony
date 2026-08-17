@@ -583,17 +583,31 @@ let bgmSource = null;
 let bgmGain = null;
 let bgmPlaying = false;
 let audioUnlocked = false;
+let bgmReady = false;   // BGM 是否已解码完成
+let bgmLoading = false; // 正在加载中
 
 const MUSIC_PREF = "island_music_on_v1";
 
 function preloadAudio() {
   if (!audioPlayer) return;
+  bgmLoading = true;
   fetch("./assets/audio/bgm.mp3")
     .then(r => r.arrayBuffer())
     .then(buf => audioPlayer.decodeAudioData(buf))
-    .then(d => { bgmBuffer = d; })
-    .catch(() => {});
+    .then(d => {
+      bgmBuffer = d;
+      bgmReady = true;
+      bgmLoading = false;
+      /* 若用户已想开音乐但当时没加载完，加载完自动开始播放 */
+      if (audioUnlocked && wantBGM && audioPlayer.state === "running") {
+        playBGM();
+      }
+    })
+    .catch(() => { bgmLoading = false; });
 }
+
+/* 用户是否希望播放BGM（可能因未加载完而暂未真正播放） */
+let wantBGM = true;
 
 function playBGM() {
   if (!audioPlayer || !bgmBuffer || bgmPlaying) return;
@@ -613,10 +627,22 @@ function stopBGM() {
 }
 
 function setMusicOn(on) {
+  wantBGM = on;
   try { localStorage.setItem(MUSIC_PREF, on ? "1" : "0"); } catch(e) {}
   const btn = $("#musicToggle");
-  if (on) { playBGM(); btn.classList.remove("muted"); btn.classList.add("playing"); btn.textContent = "🎵"; }
-  else { stopBGM(); btn.classList.add("muted"); btn.classList.remove("playing"); btn.textContent = "🔇"; }
+  if (on) {
+    if (bgmLoading) {
+      /* 还在加载：显示加载状态，加载完会自动播放 */
+      btn.textContent = "⏳";
+      btn.classList.remove("muted");
+      btn.classList.add("playing");
+    } else {
+      playBGM();
+      btn.classList.remove("muted"); btn.classList.add("playing"); btn.textContent = "🎵";
+    }
+  } else {
+    stopBGM(); btn.classList.add("muted"); btn.classList.remove("playing"); btn.textContent = "🔇";
+  }
 }
 
 function toggleMusic() {
