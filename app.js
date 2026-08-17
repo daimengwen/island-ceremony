@@ -338,11 +338,17 @@ function showStoneDetail(weekId) {
 
   $("#modalOverlay").classList.add("active");
   document.body.style.overflow = "hidden";
+  /* 弹窗打开时隐藏音乐按钮，避免挡住右上角关闭按钮 */
+  const mt = $("#musicToggle");
+  if (mt) mt.style.display = "none";
 }
 
 function closeModal() {
   $("#modalOverlay").classList.remove("active");
   document.body.style.overflow = "";
+  /* 弹窗关闭时恢复音乐按钮 */
+  const mt = $("#musicToggle");
+  if (mt) mt.style.display = "";
   /* 关闭弹窗时，点亮当前查看的宝石（看完即点亮） */
   if (currentViewingWeek !== null) {
     lightStone(currentViewingWeek);
@@ -354,6 +360,9 @@ function closeModal() {
 function showCelebration() {
   $("#celebrationOverlay").classList.add("active");
   document.body.style.overflow = "hidden";
+  /* 弹窗打开时隐藏音乐按钮 */
+  const mt = $("#musicToggle");
+  if (mt) mt.style.display = "none";
   playSFX("./assets/audio/win.mp3");
   launchConfetti();
 }
@@ -361,6 +370,9 @@ function showCelebration() {
 function closeCelebration() {
   $("#celebrationOverlay").classList.remove("active");
   document.body.style.overflow = "";
+  /* 弹窗关闭时恢复音乐按钮 */
+  const mt = $("#musicToggle");
+  if (mt) mt.style.display = "";
   /* 解锁奖状区 */
   $("#certificateSection").style.display = "block";
   $("#certificateSection").classList.add("cert-unlocked");
